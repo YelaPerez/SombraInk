@@ -1,0 +1,116 @@
+/* Configuración de colores y fuentes */
+:root {
+    --fondo-oscuro: #111111;
+    --texto-marfil: #F2EDE3;
+    --fondo-tarjeta: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: var(--fondo-oscuro);
+    color: var(--texto-marfil);
+    font-family: 'Helvetica', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.contenedor-principal {
+    max-width: 70%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Diseño del Encabezado */
+.encabezado {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.encabezado h1 {
+    font-weight: 300;
+    font-size: 100px;
+    margin: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    
+}
+
+.subtitulo {
+    letter-spacing:0;
+    opacity: 0.7;
+    margin-top: 0;
+    font-size: 50px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin-bottom: 0;
+}
+
+/* Diseño de las Historias (Círculos) */
+.barra-historias {
+    display: flex;
+    justify-content: space-around;
+    background: var(--fondo-tarjeta);
+    padding: 20px;
+    border-radius: 25px;
+    margin-bottom: 40px;
+}
+
+.item-historia {
+    text-align: center;
+    font-size: 10px;
+}
+
+.circulo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 1.5px solid var(--texto-marfil);
+    overflow: hidden;
+    margin-bottom: 8px;
+    background-color: #222;
+}
+
+.circulo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.barra-historias h2{
+    font-size: 20px;
+}
+
+/* Diseño de la Galería (Grid) */
+.cuadricula-galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+    gap: 10px;
+}
+
+.img {
+    aspect-ratio: 9 / 16; /* Mantiene la forma de cuadrado */
+    overflow: hidden;
+}
+
+.img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.img img:hover {
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+/* Ajustes para pantallas pequeñas (celulares) */
+@media (max-width: 600px) {
+    .cuadricula-galeria {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil */
+        gap: 8px;
+    }
+
+    .barra-historias {
+        gap: 10px;
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+}
